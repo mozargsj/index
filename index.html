@@ -84,6 +84,7 @@
       <a href="#stack" data-i18n="nav.stack">Stack</a>
       <a href="#experiencia" data-i18n="nav.exp">Experiência</a>
       <a href="#projetos" data-i18n="nav.projects">Projectos</a>
+      <a href="#github" data-i18n="nav.github">GitHub</a>
       <a href="#infra" data-i18n="nav.infra">Infra</a>
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
       <button id="lang-toggle" aria-label="Toggle language">EN</button>
@@ -241,8 +242,37 @@
     </div>
   </section>
 
-  <section id="infra">
+  <section id="github">
     <div class="eyebrow">// 04</div>
+    <h2 data-i18n="gh.title">Projectos Pessoais</h2>
+    <p data-i18n="gh.desc">Projectos concebidos, desenvolvidos e mantidos a solo fora do horário de trabalho — código aberto, arquitectura própria e infraestrutura real em produção.</p>
+    <p><a href="https://github.com/mozargsj?tab=repositories" target="_blank" rel="noopener" data-i18n="gh.allRepos">Ver todos os repositórios no GitHub →</a></p>
+    <div class="projects-grid">
+      <div class="card">
+        <div class="icon">🎙️</div>
+        <h3 data-i18n="gh.concord.title">Concord — Voz e Ecrã P2P</h3>
+        <p data-i18n="gh.concord.desc">Aplicação desktop (Electron) de voz, vídeo e partilha de ecrã em malha P2P via WebRTC nativo, sem servidor de média — só a sinalização passa por infraestrutura própria (Cloudflare Workers, Durable Objects, D1, R2). Codificação de vídeo por hardware, supressão de ruído por IA (RNNoise), migração automática de anfitrião e cargos/permissões por servidor. Em fase alpha.</p>
+        <div class="tags"><span class="tag">Electron</span><span class="tag">TypeScript</span><span class="tag">WebRTC</span><span class="tag">Cloudflare Workers</span></div>
+        <div class="cta-row" style="margin-top:14px;">
+          <a class="btn" href="https://github.com/mozargsj/concordProject" target="_blank" rel="noopener">GitHub →</a>
+          <a class="btn" href="https://concord.undersoft.tec.br" target="_blank" rel="noopener" data-i18n="gh.liveLabel">Site →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="icon">🍧</div>
+        <h3 data-i18n="gh.stara.title">Stara Dashboard — BI para Pequeno Negócio</h3>
+        <p data-i18n="gh.stara.desc">Dashboard de gestão feito para uma açaiteria real: a utilizadora tira uma foto do pedido e o sistema interpreta, valida e regista os dados, transformando uma operação em papel em indicadores de negócio automáticos. Frontend estático publicado via GitHub Pages, backend em Cloudflare Workers + D1, autenticação Google restrita por permissões.</p>
+        <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">D1</span><span class="tag">Hono</span><span class="tag">JavaScript</span></div>
+        <div class="cta-row" style="margin-top:14px;">
+          <a class="btn" href="https://github.com/mozargsj/stara-dashboard" target="_blank" rel="noopener">GitHub →</a>
+          <a class="btn" href="https://stara.undersoft.pt" target="_blank" rel="noopener" data-i18n="gh.liveLabel">Site →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="infra">
+    <div class="eyebrow">// 05</div>
     <h2 data-i18n="infra.title">Arquitectura de Produção</h2>
     <p data-i18n="infra.desc1">Sistema desenvolvido e operado integralmente por uma única pessoa, abrangendo desenvolvimento backend e frontend, administração de servidores, bases de dados, integração de serviços externos e gestão de infraestrutura.</p>
     <p data-i18n="infra.desc2">A plataforma suporta processos empresariais críticos em ambiente de produção. A modernização de componentes legados decorre de forma incremental, mantendo compatibilidade com sistemas existentes e disponibilidade contínua.</p>
@@ -275,26 +305,27 @@
   </section>
 
   <section id="contacto" class="contact">
-    <div class="eyebrow">// 05</div>
+    <div class="eyebrow">// 06</div>
     <h2 data-i18n="contact.title">Vamos falar?</h2>
     <p data-i18n="contact.desc">Disponível para oportunidades de desenvolvimento full-stack, arquitectura de sistemas ou migração de legado.</p>
     <div class="contact-links">
       <div>📧 <a href="mailto:mozargsj@gmail.com">mozargsj@gmail.com</a></div>
       <div>📞 <a href="tel:+351912508157">+351 912 508 157</a></div>
-      <div data-i18n="contact.location">📍 Rio de Mouro · Sintra · Lisboa, PT</div>
+      <div>🐙 <a href="https://github.com/mozargsj" target="_blank" rel="noopener">github.com/mozargsj</a></div>
+      <div data-i18n="contact.location">📍 Tarouca, Viseu, PT</div>
     </div>
   </section>
 
 </main>
 
-<footer>Mozar Gonçalves da Silva Junior · Full-Stack Developer · Lisboa 2026</footer>
+<footer>Mozar Gonçalves da Silva Junior · Full-Stack Developer · Tarouca, Viseu 2026</footer>
 
 <script>
 const translations = {
   pt: {
     "page.title": "Mozar Gonçalves | Engenheiro de Software Full-Stack",
     "page.desc": "Engenheiro de Software Full-Stack especializado em plataformas empresariais, Node.js, SQL Server, infraestrutura Microsoft e modernização de sistemas legados.",
-    "nav.stack": "Stack", "nav.exp": "Experiência", "nav.projects": "Projectos", "nav.infra": "Infra", "nav.contact": "Contacto",
+    "nav.stack": "Stack", "nav.exp": "Experiência", "nav.projects": "Projectos", "nav.github": "GitHub", "nav.infra": "Infra", "nav.contact": "Contacto",
     "hero.eyebrow": "// FULL-STACK DEVELOPER · SISTEMAS · INFRA",
     "hero.desc": "Responsável pela arquitectura, desenvolvimento e operação completa de uma plataforma empresarial crítica em produção — migração incremental de sistema legado VBA/Access para arquitectura moderna baseada em Node.js, SQL Server e aplicações web, sem interrupção operacional e desenvolvida integralmente a solo.",
     "hero.cta1": "Ver experiência", "hero.cta2": "Contactar", "hero.cta3": "Descarregar CV (PDF)",
@@ -348,18 +379,26 @@ const translations = {
     "proj.p5.desc": "URL Rewrite com rewriteMap, chaves hex via randomBytes, headers injetados server-side. OAuth via Passport.js com LinkOAuth.",
     "proj.p6.title": "Auto-updater VBScript",
     "proj.p6.desc": "Sistema de distribuição automática de atualizações do Orçamentador.xlsm para utilizadores finais não técnicos.",
+    "gh.title": "Projectos Pessoais",
+    "gh.desc": "Projectos concebidos, desenvolvidos e mantidos a solo fora do horário de trabalho — código aberto, arquitectura própria e infraestrutura real em produção.",
+    "gh.liveLabel": "Site →",
+    "gh.allRepos": "Ver todos os repositórios no GitHub →",
+    "gh.concord.title": "Concord — Voz e Ecrã P2P",
+    "gh.concord.desc": "Aplicação desktop (Electron) de voz, vídeo e partilha de ecrã em malha P2P via WebRTC nativo, sem servidor de média — só a sinalização passa por infraestrutura própria (Cloudflare Workers, Durable Objects, D1, R2). Codificação de vídeo por hardware, supressão de ruído por IA (RNNoise), migração automática de anfitrião e cargos/permissões por servidor. Em fase alpha.",
+    "gh.stara.title": "Stara Dashboard — BI para Pequeno Negócio",
+    "gh.stara.desc": "Dashboard de gestão feito para uma açaiteria real: a utilizadora tira uma foto do pedido e o sistema interpreta, valida e regista os dados, transformando uma operação em papel em indicadores de negócio automáticos. Frontend estático publicado via GitHub Pages, backend em Cloudflare Workers + D1, autenticação Google restrita por permissões.",
     "infra.title": "Arquitectura de Produção",
     "infra.desc1": "Sistema desenvolvido e operado integralmente por uma única pessoa, abrangendo desenvolvimento backend e frontend, administração de servidores, bases de dados, integração de serviços externos e gestão de infraestrutura.",
     "infra.desc2": "A plataforma suporta processos empresariais críticos em ambiente de produção. A modernização de componentes legados decorre de forma incremental, mantendo compatibilidade com sistemas existentes e disponibilidade contínua.",
     "infra.ind1": "anos solo", "infra.ind2": "interfaces API", "infra.ind3": "FKs migradas", "infra.ind4": "downtime migração",
     "contact.title": "Vamos falar?",
     "contact.desc": "Disponível para oportunidades de desenvolvimento full-stack, arquitectura de sistemas ou migração de legado.",
-    "contact.location": "📍 Rio de Mouro · Sintra · Lisboa, PT"
+    "contact.location": "📍 Tarouca, Viseu, PT"
   },
   en: {
     "page.title": "Mozar Gonçalves | Full-Stack Software Engineer",
     "page.desc": "Full-Stack Software Engineer specialised in enterprise platforms, Node.js, SQL Server, Microsoft infrastructure and legacy system modernisation.",
-    "nav.stack": "Stack", "nav.exp": "Experience", "nav.projects": "Projects", "nav.infra": "Infra", "nav.contact": "Contact",
+    "nav.stack": "Stack", "nav.exp": "Experience", "nav.projects": "Projects", "nav.github": "GitHub", "nav.infra": "Infra", "nav.contact": "Contact",
     "hero.eyebrow": "// FULL-STACK DEVELOPER · SYSTEMS · INFRA",
     "hero.desc": "Responsible for the architecture, development and full operation of a critical enterprise platform in production — incremental migration from a legacy VBA/Access system to a modern Node.js, SQL Server and web-based architecture, with zero downtime, built entirely solo.",
     "hero.cta1": "View experience", "hero.cta2": "Get in touch", "hero.cta3": "Download CV (PDF)",
@@ -413,13 +452,21 @@ const translations = {
     "proj.p5.desc": "URL Rewrite with rewriteMap, hex keys via randomBytes, server-side header injection. OAuth via Passport.js with LinkOAuth.",
     "proj.p6.title": "VBScript Auto-updater",
     "proj.p6.desc": "Automatic update distribution system for Orçamentador.xlsm to non-technical end users.",
+    "gh.title": "Personal Projects",
+    "gh.desc": "Projects designed, built and maintained solo outside working hours — open source, own architecture and real production infrastructure.",
+    "gh.liveLabel": "Site →",
+    "gh.allRepos": "View all repositories on GitHub →",
+    "gh.concord.title": "Concord — P2P Voice & Screen Share",
+    "gh.concord.desc": "Desktop app (Electron) for voice, video and screen sharing over a P2P mesh via native WebRTC, with no media server — only signalling runs on custom infrastructure (Cloudflare Workers, Durable Objects, D1, R2). Hardware video encoding, AI-based noise suppression (RNNoise), automatic host migration and per-server roles/permissions. Currently in alpha.",
+    "gh.stara.title": "Stara Dashboard — Small Business BI",
+    "gh.stara.desc": "Management dashboard built for a real açaí shop: the owner photographs the order and the system interprets, validates and records the data, turning a paper-based operation into automatic business indicators. Static frontend published via GitHub Pages, backend on Cloudflare Workers + D1, Google auth restricted by permissions.",
     "infra.title": "Production Architecture",
     "infra.desc1": "System developed and operated entirely by a single person, covering backend and frontend development, server administration, databases, external service integration and infrastructure management.",
     "infra.desc2": "The platform supports critical business processes in a production environment. Modernisation of legacy components proceeds incrementally, maintaining compatibility with existing systems and continuous availability.",
     "infra.ind1": "years solo", "infra.ind2": "API interfaces", "infra.ind3": "FKs migrated", "infra.ind4": "migration downtime",
     "contact.title": "Let's talk",
     "contact.desc": "Available for full-stack development, systems architecture or legacy migration opportunities.",
-    "contact.location": "📍 Rio de Mouro · Sintra · Lisbon, PT"
+    "contact.location": "📍 Tarouca, Viseu, PT"
   }
 };
 
