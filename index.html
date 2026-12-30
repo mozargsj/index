@@ -60,6 +60,9 @@ p{color:var(--fg-dim);line-height:1.75;font-size:16px}
 .hero .eyebrow{color:#ffb6a0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:9px 16px;border-radius:999px}
 .hero h1{max-width:1000px}
 .hero p{max-width:730px;color:#d4c9c1;font-size:clamp(16px,1.6vw,19px);line-height:1.65}
+/* Full-bleed hero aligned to the centered content grid */
+.hero{width:100vw;max-width:none;left:50%;margin-left:-50vw;padding-left:max(20px,calc((100vw - 1120px)/2));padding-right:max(20px,calc((100vw - 1120px)/2));background:#1a1410}
+.hero::before{display:none}
 .hero .cta-row{margin-top:34px}
 .cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border-radius:999px;border:1px solid #dcd7d0;font-weight:650;font-size:13px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
