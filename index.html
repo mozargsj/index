@@ -7,9 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 <meta name="theme-color" content="#1a1410">
-<title id="page-title">Mozar Gonçalves | Full-Stack Developer & Systems Architect</title>
-<meta id="meta-description" name="description" content="Full-Stack Developer & Systems Architect especializado em sistemas empresariais, automação, Node.js, TypeScript e Cloudflare.">
+<title id="page-title">Mozar Gonçalves | Full-Stack Developer & Arquiteto de Software</title>
+<meta id="meta-description" name="description" content="Full-Stack Developer e Arquiteto de Software em Portugal. Sistemas empresariais, plataformas SaaS, modernização de legado e desenvolvimento assistido por IA.">
 <style>
 
 :root {
@@ -44,10 +45,19 @@ header.nav{position:sticky;top:0;z-index:20;padding:14px clamp(14px,3vw,34px);ba
 .nav-links{display:flex;gap:clamp(8px,1.3vw,18px);font-size:12px;font-weight:600;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .nav-links a{color:#665f59;transition:color .2s ease}
 .nav-links a:hover{color:var(--accent)}
-#lang-toggle{background:#1a1410;color:white;border:0;border-radius:999px;font-size:12px;padding:12px 15px;cursor:pointer;font-weight:700;letter-spacing:.04em}
-#lang-toggle:hover{background:var(--accent)}
+.lang-switch{position:relative;display:inline-flex}
+#lang-toggle{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--fg);border:1px solid #e8e4de;border-radius:999px;font-size:12px;line-height:1;padding:12px 15px;cursor:pointer;font-weight:700;letter-spacing:.04em}
+#lang-toggle:hover,#lang-toggle[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+#lang-toggle .fi,.lang-option .fi{border-radius:2px;box-shadow:0 0 0 1px rgba(46,36,32,.14)}
+.lang-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:40;min-width:176px;display:flex;flex-direction:column;gap:2px;padding:6px;background:#fff;border:1px solid #e8e4de;border-radius:16px;box-shadow:0 18px 44px rgba(26,20,16,.14)}
+.lang-menu[hidden]{display:none}
+.lang-option{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;background:transparent;border:0;border-radius:11px;color:var(--fg);font-size:13px;font-weight:600;text-align:left;cursor:pointer;white-space:nowrap}
+.lang-option:hover{background:#f5f4f0}
+.lang-option[aria-current="true"]{background:#fff1e9;color:var(--accent)}
+#lang-toggle:focus-visible,.lang-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 section[id]{scroll-margin-top:106px}
-section{padding:clamp(70px,8vw,112px) 0;border-bottom:1px solid var(--border)}
+section{padding:clamp(52px,5vw,68px) 0;border-bottom:1px solid var(--border)}
+section:not(.hero)>:last-child{margin-bottom:0}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
 h1,h2,h3,p{margin-top:0}
 h1{font-size:clamp(50px,7vw,94px);line-height:1.04;letter-spacing:-.075em;font-weight:700;margin-bottom:24px}
@@ -57,7 +67,7 @@ p{color:var(--fg-dim);line-height:1.75;font-size:16px}
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(90px,11vw,155px) 0 clamp(90px,11vw,140px);color:#fff;border-bottom:0}
 .hero::before{content:"";position:absolute;inset:0 calc((min(100vw,1220px) - 100vw)/2 - 60px);background:#1a1410;z-index:-3}
 .hero::after{content:"";position:absolute;z-index:-2;bottom:-22%;right:-6%;width:70%;height:100%;opacity:.85;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent 7.5%,rgba(255,82,32,.14) 7.65%,rgba(255,82,32,.14) 8.15%,transparent 8.3%,transparent 13%),radial-gradient(ellipse at 75% 100%,rgba(255,82,32,.42),transparent 66%);transform:skewX(-11deg)}
-.hero .eyebrow{color:#ffb6a0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:9px 16px;border-radius:999px}
+.hero .eyebrow{color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:9px 16px;border-radius:999px}
 .hero h1{max-width:1000px}
 .hero p{max-width:730px;color:#d4c9c1;font-size:clamp(16px,1.6vw,19px);line-height:1.65}
 /* Full-bleed hero aligned to the centered content grid */
@@ -77,6 +87,11 @@ p{color:var(--fg-dim);line-height:1.75;font-size:16px}
 .terminal .k{color:#fff}
 .stack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .stack-grid>div{background:white;border:1px solid var(--border);border-radius:24px;padding:28px;box-shadow:0 9px 30px rgba(26,20,16,.03)}
+.lang-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lang-grid>div{background:white;border:1px solid var(--border);border-radius:18px;padding:14px 10px;text-align:center;min-width:0;box-shadow:0 9px 30px rgba(26,20,16,.03)}
+.lang-grid .stack-cat{font-size:11px;margin-bottom:10px;letter-spacing:.06em;overflow-wrap:anywhere}
+.lang-grid .tags{justify-content:center}
+.lang-grid .tag{padding:6px 8px;font-size:11px}
 .stack-cat{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.1em;margin-bottom:18px}
 .tags{display:flex;flex-wrap:wrap;gap:9px}
 .tag{background:#f5f4f0;border:1px solid #e8e5de;border-radius:999px;padding:8px 12px;color:#4f4944;font-size:12px;font-weight:550;line-height:1.2}
@@ -101,12 +116,7 @@ p{color:var(--fg-dim);line-height:1.75;font-size:16px}
 .indicator{background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px 18px;text-align:left}
 .indicator .num{font-size:clamp(25px,2.7vw,36px);font-weight:800;color:var(--accent);letter-spacing:-.055em}
 .indicator .label{font-size:12px;color:#6d6660;margin-top:8px;font-weight:600}
-.diagram{background:#1a1410;color:#e8dcd4;border:1px solid #372c26;border-radius:26px;padding:30px;font:12px/1.65 var(--mono);white-space:pre;overflow-x:auto}
 #infra{position:relative}
-#undersoft{padding-top:90px;padding-bottom:100px}
-#undersoft>img{max-width:min(360px,85vw);width:100%;height:auto!important;display:block;margin-bottom:30px!important}
-#undersoft .job{background:#fff}
-.contact{padding-bottom:100px}
 .contact p{max-width:620px}
 .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
 .contact-links div{font-size:14px;color:#4b443f;background:#fff;border:1px solid var(--border);padding:18px 22px;border-radius:16px;min-width:0;overflow-wrap:anywhere}
@@ -126,7 +136,9 @@ footer{padding:36px 22px;text-align:center;background:#1a1410;color:#b7a9a0;font
   html{scroll-padding-top:90px}
   .wrap{padding:0 20px}
   header.nav{position:relative;background:var(--bg)}
-  .nav-inner{border-radius:18px;align-items:center}
+  .nav-inner{position:relative;border-radius:18px;align-items:center}
+  .lang-switch{position:static}
+  .lang-menu{left:50%;right:auto;transform:translateX(-50%)}
   .nav-inner>strong{width:100%;justify-content:center}
   .nav-links{width:100%;justify-content:center;gap:9px 14px}
   .nav-links a{font-size:11px}
@@ -138,13 +150,12 @@ footer{padding:36px 22px;text-align:center;background:#1a1410;color:#b7a9a0;font
   .hero .cta-row{gap:9px}
   .btn{min-height:43px;padding:10px 16px}
   .terminal{padding:19px;font-size:11px;overflow-x:auto}
-  section{padding:64px 0}
+  section{padding:48px 0}
   .stack-grid,.projects-grid,.contact-links{grid-template-columns:1fr}
   .indicators{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .indicator{padding:20px 15px}
   .job,.card,.stack-grid>div{padding:24px}
   .job::before{top:25px;bottom:25px}
-  .diagram{padding:18px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
@@ -156,15 +167,21 @@ footer{padding:36px 22px;text-align:center;background:#1a1410;color:#b7a9a0;font
   <div class="nav-inner">
     <strong><a class="nav-brand" href="#top" aria-label="Undersoft · início"><img src="assets/undersoft-logo.svg" alt="Undersoft"><span>Portfolio</span></a></strong>
     <nav class="nav-links">
-      <a href="#stack" data-i18n="nav.stack">Stack</a>
+      <a href="#stack" data-i18n="nav.stack">Competências</a>
+      <a href="#ia" data-i18n="nav.ai">IA</a>
       <a href="#idiomas" data-i18n="nav.lang">Idiomas</a>
       <a href="#experiencia" data-i18n="nav.exp">Experiência</a>
-      <a href="#projetos" data-i18n="nav.projects">Projectos</a>
-      <a href="#github" data-i18n="nav.github">GitHub</a>
-      <a href="#infra" data-i18n="nav.infra">Infra</a>
-      <a href="#undersoft" data-i18n="nav.undersoft">Undersoft</a>
+      <a href="#impacto" data-i18n="nav.impact">Impacto</a>
+      <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+      <a href="#infra" data-i18n="nav.arch">Arquitetura</a>
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
-      <button id="lang-toggle" aria-label="Toggle language">EN</button>
+      <div class="lang-switch">
+        <button id="lang-toggle" type="button" aria-expanded="false" aria-controls="lang-menu"><span class="fi fi-pt" aria-hidden="true"></span><span class="lang-code">PT</span></button>
+        <div id="lang-menu" class="lang-menu" hidden>
+          <button type="button" class="lang-option" data-lang="pt"><span class="fi fi-pt" aria-hidden="true"></span><span>Português</span></button>
+          <button type="button" class="lang-option" data-lang="en"><span class="fi fi-us" aria-hidden="true"></span><span>English</span></button>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -172,9 +189,9 @@ footer{padding:36px 22px;text-align:center;background:#1a1410;color:#b7a9a0;font
 <main class="wrap" id="top">
 
   <section class="hero">
-    <div class="eyebrow" data-i18n="hero.eyebrow">// FULL-STACK DEVELOPER · SYSTEMS ARCHITECT</div>
+    <div class="eyebrow" data-i18n="hero.eyebrow">// FULL-STACK DEVELOPER · ARQUITETO DE SOFTWARE</div>
     <h1>Mozar <em>Gonçalves</em></h1>
-    <p data-i18n="hero.desc">Desenvolvo sistemas empresariais e automatizo processos operacionais, da análise do problema à arquitetura, implementação e operação. Experiência em modernização de plataformas legadas, soluções SaaS e infraestrutura cloud.</p>
+    <p data-i18n="hero.desc">Transformação de processos de negócio em sistemas que funcionam em produção, da análise do problema à arquitetura, ao desenvolvimento e à operação. Modernização de plataformas legadas sem parar a empresa, com uso controlado de IA para entregar melhor software.</p>
     <div class="cta-row">
       <a class="btn primary" href="#experiencia" data-i18n="hero.cta1">Ver experiência</a>
       <a class="btn" href="#contacto" data-i18n="hero.cta2">Contactar</a>
@@ -183,271 +200,185 @@ footer{padding:36px 22px;text-align:center;background:#1a1410;color:#b7a9a0;font
 
     <div class="terminal">
       <div><span class="p">$</span> whoami</div>
-      <div>mozar · full-stack · infra</div>
-      <div><span class="p">$</span> node --version</div>
-      <div>v20.x · Express REST API</div>
-      <div><span class="p">$</span> cat stack.json</div>
-      <div>"backend": <span class="k">"Node.js + SQL Server"</span></div>
-      <div>"auth": <span class="k">"JWT + bcrypt dual"</span></div>
-      <div>"proxy": <span class="k">"IIS + Cloudflare"</span></div>
-      <div>"legacy": <span class="k">"VBA/Access → migrating"</span></div>
+      <div data-i18n="term.who">mozar · full-stack · arquitetura de software</div>
+      <div><span class="p">$</span> cat workflow.txt</div>
+      <div class="k" data-i18n="term.flow">problema → arquitetura → código → operação</div>
       <div><span class="p">$</span> <span style="opacity:0.5">▌</span></div>
     </div>
   </section>
 
   <section id="stack">
     <div class="eyebrow">// 01</div>
-    <h2 data-i18n="stack.title">Stack Técnica</h2>
+    <h2 data-i18n="stack.title">Áreas de atuação</h2>
     <div class="stack-grid">
       <div>
-        <div class="stack-cat" data-i18n="stack.backend">BACKEND</div>
-        <div class="tags">
-          <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">REST API</span>
-          <span class="tag">JWT</span><span class="tag">bcrypt</span><span class="tag">SHA-256</span><span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span>
-        </div>
+        <h3 class="stack-cat" data-i18n="cap.arch.t">ARQUITETURA DE SOFTWARE</h3>
+        <p data-i18n="cap.arch.d">Desenho de sistemas a partir do processo real da empresa, com definição de responsabilidades, dados, integrações e caminho de evolução.</p>
+        <div class="tags"><span class="tag">REST API</span><span class="tag">SaaS</span><span class="tag">Serverless</span></div>
       </div>
       <div>
-        <div class="stack-cat" data-i18n="stack.db">BASE DE DADOS</div>
-        <div class="tags">
-          <span class="tag">SQL Server Express</span><span class="tag">T-SQL</span><span class="tag">mssql</span>
-          <span class="tag">Microsoft Access</span><span class="tag">SSMA</span><span class="tag">TDE</span><span class="tag">AES-256</span>
-        </div>
+        <h3 class="stack-cat" data-i18n="cap.full.t">DESENVOLVIMENTO FULL-STACK</h3>
+        <p data-i18n="cap.full.d">Construção do produto completo: API, regras de negócio, interface web e aplicações desktop.</p>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">React</span></div>
       </div>
       <div>
-        <div class="stack-cat" data-i18n="stack.frontend">FRONTEND</div>
-        <div class="tags">
-          <span class="tag">JavaScript ES6+</span><span class="tag">HTML5 / CSS3</span><span class="tag">Chart.js 4.4</span><span class="tag">SVG / Canvas interactivo</span><span class="tag">React.js</span><span class="tag">Vite</span><span class="tag">PWA</span>
-        </div>
+        <h3 class="stack-cat" data-i18n="cap.data.t">DADOS E MODERNIZAÇÃO DE LEGADO</h3>
+        <p data-i18n="cap.data.d">Migração de sistemas antigos por etapas, com a operação sempre ativa e as ferramentas da equipa integradas.</p>
+        <div class="tags"><span class="tag">SQL Server</span><span class="tag">Cloudflare D1</span><span class="tag">Excel / VBA</span></div>
       </div>
       <div>
-        <div class="stack-cat" data-i18n="stack.infra">INFRA / SYSADMIN</div>
-        <div class="tags">
-          <span class="tag">Windows Server</span><span class="tag">IIS + URL Rewrite</span><span class="tag">Active Directory</span>
-          <span class="tag">Hyper-V</span><span class="tag">Cloudflare</span><span class="tag">IKEv2 VPN</span>
-        </div>
+        <h3 class="stack-cat" data-i18n="cap.ops.t">CLOUD, SEGURANÇA E OPERAÇÃO</h3>
+        <p data-i18n="cap.ops.d">Publicação e manutenção dos sistemas desenvolvidos, com controlo de acessos, proteção de dados e cópias de segurança.</p>
+        <div class="tags"><span class="tag">Cloudflare</span><span class="tag">Windows Server</span><span class="tag">OAuth / JWT</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ia">
+    <div class="eyebrow">// 02</div>
+    <h2 data-i18n="ai.title">Arquitetura e desenvolvimento com IA assistida</h2>
+    <p data-i18n="ai.desc">Os agentes de IA fazem parte do processo de engenharia e aceleram a pesquisa, o código e a revisão. As decisões de arquitetura e a responsabilidade pelo resultado continuam humanas.</p>
+    <div class="stack-grid">
+      <div>
+        <h3 class="stack-cat" data-i18n="ai.c1.t">ARQUITETURA ANTES DO CÓDIGO</h3>
+        <p data-i18n="ai.c1.d">O objetivo, os limites e os critérios de conclusão são definidos antes do código. As regras e decisões ficam documentadas no projeto e orientam os agentes.</p>
       </div>
       <div>
-        <div class="stack-cat" data-i18n="stack.security">SEGURANÇA</div>
-        <div class="tags">
-          <span class="tag">OWASP</span><span class="tag">Cookies httpOnly</span><span class="tag">Proxy key injection</span>
-          <span class="tag">SQL parameterized</span><span class="tag">LGPD</span>
-        </div>
+        <h3 class="stack-cat" data-i18n="ai.c2.t">ORQUESTRAÇÃO DE AGENTES</h3>
+        <p data-i18n="ai.c2.d">O trabalho é distribuído por modelos com papéis distintos: pesquisa, planeamento, implementação e revisão. O modelo é escolhido pela complexidade e pelo custo da tarefa.</p>
       </div>
       <div>
-        <div class="stack-cat" data-i18n="stack.legacy">INTEGRAÇÕES / LEGADO</div>
-        <div class="tags">
-          <span class="tag">VBA / Access</span><span class="tag">Google OAuth</span><span class="tag">Meta Graph API</span>
-          <span class="tag">AppSheet</span><span class="tag">Passport.js</span><span class="tag">VBScript</span>
-        </div>
+        <h3 class="stack-cat" data-i18n="ai.c3.t">QUALIDADE E CONTROLO HUMANO</h3>
+        <p data-i18n="ai.c3.d">Testes automáticos, verificação de tipos e auditorias de segurança são combinados. A aprovação visual e a publicação dependem sempre de decisão humana.</p>
+      </div>
+      <div>
+        <h3 class="stack-cat" data-i18n="ai.c4.t">IA DENTRO DO PRODUTO</h3>
+        <p data-i18n="ai.c4.d">Integração de modelos em fluxos reais, com respostas estruturadas e validadas. Exemplo: a fotografia de um pedido em papel torna-se um registo, que a pessoa confirma antes de gravar.</p>
+      </div>
+      <div>
+        <h3 class="stack-cat" data-i18n="ai.c5.t">FERRAMENTAS E MODELOS</h3>
+        <p data-i18n="ai.c5.d">Uso regular de agentes de programação na nuvem e de modelos abertos executados localmente, com Ollama.</p>
+        <div class="tags"><span class="tag">Claude Code</span><span class="tag">OpenAI Codex</span><span class="tag">Llama</span><span class="tag">Qwen</span></div>
+      </div>
+      <div>
+        <h3 class="stack-cat" data-i18n="ai.c6.t">INTEGRAÇÃO MCP</h3>
+        <p data-i18n="ai.c6.d">Ligação de servidores MCP (Model Context Protocol) ao VS Code e a outros softwares de desenvolvimento, para que os agentes trabalhem diretamente com as ferramentas do projeto.</p>
+        <div class="tags"><span class="tag">MCP</span><span class="tag">VS Code</span></div>
       </div>
     </div>
   </section>
 
   <section id="idiomas">
-    <div class="eyebrow">// 02</div>
+    <div class="eyebrow">// 03</div>
     <h2 data-i18n="lang.title">Idiomas</h2>
-    <div class="stack-grid">
+    <div class="lang-grid">
       <div>
-        <div class="stack-cat">🇵🇹 PORTUGUÊS</div>
+        <div class="stack-cat"><span class="fi fi-pt" aria-hidden="true"></span> PORTUGUÊS</div>
         <div class="tags"><span class="tag" data-i18n="lang.pt.level">Nativo</span></div>
       </div>
       <div>
-        <div class="stack-cat">🇬🇧 INGLÊS</div>
+        <div class="stack-cat"><span class="fi fi-us" aria-hidden="true"></span> INGLÊS</div>
         <div class="tags"><span class="tag" data-i18n="lang.en.level">Intermédio</span></div>
       </div>
       <div>
-        <div class="stack-cat">🇪🇸 ESPANHOL</div>
+        <div class="stack-cat"><span class="fi fi-es" aria-hidden="true"></span> ESPANHOL</div>
         <div class="tags"><span class="tag" data-i18n="lang.es.level">Básico</span></div>
       </div>
     </div>
   </section>
 
   <section id="experiencia">
-    <div class="eyebrow">// 03</div>
+    <div class="eyebrow">// 04</div>
     <h2 data-i18n="exp.title">Percurso Profissional</h2>
-    <div class="job"><div class="job-meta"><span data-i18n="exp.under.dates">2026 — Presente</span></div><div class="job-title" data-i18n="exp.under.title">Fundador · Full-Stack Developer & Systems Architect</div><div class="job-org">Undersoft · Portugal</div><ul data-i18n-html="exp.under.list"></ul></div>
+    <div class="job" id="undersoft">
+      <div class="job-meta"><span data-i18n="exp.under.dates">2026 — Presente</span></div>
+      <div class="job-title" data-i18n="exp.under.title">Fundador · Full-Stack Developer & Arquiteto de Software</div>
+      <div class="job-org">Undersoft · Portugal</div>
+      <ul data-i18n-html="exp.under.list"><li>Cada cliente recebe uma <strong>identidade própria</strong> — marca, design e experiência pensados para o seu negócio, e não um template genérico.</li><li>Por baixo está um <strong>backend complexo e robusto</strong>, multiempresa: dados separados por empresa e módulos ativados conforme a necessidade de cada uma.</li><li>Base pronta para <strong>catálogo, encomendas, agendamento</strong> com sincronização com o Google Agenda, autenticação e gestão de imagens.</li><li>Qualidade verificada: <strong>mais de 100 testes automatizados</strong> e auditorias de segurança próprias.</li><li>Uma melhoria na base beneficia todos os clientes, e um novo negócio arranca sem começar do zero.</li></ul>
+      <div class="cta-row"><a class="btn" href="https://undersoft.pt" target="_blank" rel="noopener" data-i18n="under.cta">Visitar undersoft.pt →</a></div>
+    </div>
 
     <div class="job">
-      <div class="job-meta">
-        <span data-i18n="exp.job1.dates">2021 — 2026</span>
-        <span data-i18n="exp.job1.tenure">5 anos</span>
-      </div>
-      <div class="job-title" data-i18n="exp.job1.title">Full-Stack Developer & System Architect</div>
+      <div class="job-meta"><span data-i18n="exp.job1.dates">2021 — 2026</span><span data-i18n="exp.job1.tenure">5 anos</span></div>
+      <div class="job-title" data-i18n="exp.job1.title">Full-Stack Developer & Arquiteto de Software</div>
       <div class="job-org" data-i18n="exp.job1.org">Empresa do setor da construção civil e carpintaria · Portugal</div>
-      <ul data-i18n-html="exp.job1.list"></ul>
+      <ul data-i18n-html="exp.job1.list"><li>Desenho, desenvolvimento e manutenção da <strong>plataforma de orçamentação e gestão</strong> da empresa, do backend à infraestrutura de produção.</li><li>Automatização da elaboração de orçamentos: o tempo passou de <strong>cerca de 40 para 5 minutos</strong>. O sistema suportou um crescimento <strong>superior a 500%</strong> no volume processado.</li><li><strong>Evolução por etapas</strong> de Excel, VBA e Access para uma arquitetura web com SQL Server, <strong>sem interromper a operação</strong>.</li><li>Centralização das regras numa <strong>API única</strong> para três interfaces em simultâneo: web, Excel/VBA e AppSheet.</li><li>Criação de um <strong>configurador visual de portas e janelas</strong> e de painéis de gestão com acesso por perfil.</li><li>Responsabilidade por autenticação, servidores, cópias de segurança e distribuição automática de atualizações.</li></ul>
     </div>
 
     <div class="job">
-      <div class="job-meta">
-        <span data-i18n="exp.job2.dates">2016 — 2019</span>
-      </div>
+      <div class="job-meta"><span data-i18n="exp.job2.dates">2016 — 2019</span></div>
       <div class="job-title" data-i18n="exp.job2.title">Supervisor de Equipa</div>
-      <div class="job-org" data-i18n="exp.job2.org">Americanas S.A. · Unidade de Timóteo-MG, Brasil</div>
-      <ul data-i18n-html="exp.job2.list"></ul>
+      <div class="job-org" data-i18n="exp.job2.org">Americanas S.A. · Timóteo-MG, Brasil</div>
+      <ul data-i18n-html="exp.job2.list"><li>Coordenação de uma equipa de <strong>8 colaboradores</strong>.</li><li>Criação de uma ferramenta de alerta de validade que contribuiu para reduzir em <strong>cerca de 40%</strong> as perdas associadas.</li></ul>
     </div>
 
     <div class="job">
-      <div class="job-meta">
-        <span data-i18n="exp.job3.dates">2015 — 2016</span>
-      </div>
-      <div class="job-title" data-i18n="exp.job3.title">Técnico Administrativo</div>
-      <div class="job-org" data-i18n="exp.job3.org">Vale S/A · Timóteo-MG, Brasil</div>
-      <ul data-i18n-html="exp.job3.list"></ul>
+      <div class="job-meta"><span data-i18n="exp.job3.dates">2015 — 2016</span></div>
+      <div class="job-title" data-i18n="exp.job3.title">Estagiário Técnico</div>
+      <div class="job-org" data-i18n="exp.job3.org">Vale S.A. · Timóteo-MG, Brasil</div>
+      <ul data-i18n-html="exp.job3.list"><li>Criação de uma ferramenta de controlo e manutenção preventiva, associada a uma redução de <strong>cerca de 25%</strong> nas paragens não planeadas dos equipamentos acompanhados.</li></ul>
     </div>
+  </section>
+
+  <section id="impacto">
+    <div class="eyebrow">// 05</div>
+    <h2 data-i18n="case.section">Impacto em produção</h2>
+    <div class="job">
+      <div class="job-title" data-i18n="case.title">Modernização de um sistema de orçamentação</div>
+      <ul data-i18n-html="case.desc"><li><strong>Ponto de partida:</strong> o proprietário fazia cada orçamento manualmente em Excel.</li><li><strong>Evolução por etapas</strong>, sem mudanças abruptas, para que o proprietário e os utilizadores não enfrentassem uma curva de aprendizagem acentuada.</li><li><strong>Automatização sobre o Excel existente:</strong> macros, validações e regras de negócio em VBA.</li><li><strong>Primeira base de dados:</strong> com o crescimento da empresa, a informação passou para Access.</li><li><strong>Ligação entre o terreno e o escritório:</strong> com o AppSheet, da Google, o comercial junto do cliente e o escritório partilham informação em tempo real, padronizada e fiável, com histórico de pedidos e fotografias do problema organizadas por cliente.</li><li><strong>Migração total para SQL Server online:</strong> uma API faz a comunicação e valida os dados e as regras de negócio.</li><li><strong>Resultado:</strong> o orçamento passou de 40 para 5 minutos, sem nenhuma paragem em produção. AppSheet, Excel e Dashboard consultam a mesma fonte, validada e fiável, com atualizações em tempo real.</li></ul>
+    </div>
+    <div class="indicators"><div class="indicator"><div class="num">40 → 5</div><div class="label" data-i18n="impact.i1">minutos por orçamento</div></div><div class="indicator"><div class="num">+500%</div><div class="label" data-i18n="impact.i2">volume de orçamentos</div></div><div class="indicator"><div class="num">3</div><div class="label" data-i18n="impact.i3">interfaces integradas</div></div><div class="indicator"><div class="num">0</div><div class="label" data-i18n="impact.i4">interrupções na migração</div></div></div>
   </section>
 
   <section id="projetos">
-    <div class="eyebrow">// 04</div>
-    <h2 data-i18n="proj.title">Entregáveis em Produção</h2>
-    <h3 data-i18n="impact.title">Impacto mensurável</h3><div class="indicators"><div class="indicator"><div class="num">40 → 5</div><div class="label" data-i18n="impact.i1">minutos por orçamento</div></div><div class="indicator"><div class="num">+500%</div><div class="label" data-i18n="impact.i2">volume de orçamentos</div></div><div class="indicator"><div class="num">3</div><div class="label" data-i18n="impact.i3">interfaces integradas</div></div><div class="indicator"><div class="num">0</div><div class="label" data-i18n="impact.i4">interrupções na migração</div></div></div>
+    <div class="eyebrow">// 06</div>
+    <h2 data-i18n="gh.title">Projetos</h2>
+    <p data-i18n="gh.desc">Produtos e soluções em produção ou em beta, com arquitetura própria. Vários têm código privado.</p>
+    <p><a class="" href="https://github.com/mozargsj?tab=repositories" target="_blank" rel="noopener" data-i18n="gh.allRepos">Ver os repositórios públicos no GitHub →</a></p>
     <div class="projects-grid">
       <div class="card">
-        <div class="icon">⚙️</div>
-        <h3 data-i18n="proj.p1.title">Enterprise REST Platform</h3>
-        <p data-i18n="proj.p1.desc">Node.js/Express em produção com middleware de autenticação dual, gestão de chaves e service layer. Serve 3 interfaces em simultâneo (Web, VBA, AppSheet).</p>
-        <div class="tags"><span class="tag">Node.js</span><span class="tag">JWT</span><span class="tag">SQL Server</span></div>
+        <div class="icon">🧩</div>
+        <h3 data-i18n="gh.undersoft.title">Undersoft — Plataforma SaaS B2B</h3>
+        <p data-i18n="gh.undersoft.desc">Um backend multiempresa serve vários negócios, com dados separados, módulos por cliente, agendamento, encomendas e testes automatizados. O foco está em dar identidade própria a cada cliente, nunca um template genérico.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Cloudflare</span></div>
+        <div class="cta-row"><a class="btn" href="https://undersoft.pt" target="_blank" rel="noopener" data-i18n="gh.liveLabel">Ver site →</a></div>
       </div>
       <div class="card">
-        <div class="icon">🗄️</div>
-        <h3 data-i18n="proj.p2.title">Migração Access → SQL Server</h3>
-        <p data-i18n="proj.p2.desc">SSMA, 25 foreign keys, conversões de sintaxe documentadas, BD dev isolada, sem downtime operacional.</p>
-        <div class="tags"><span class="tag">SSMA</span><span class="tag">SQL Server</span><span class="tag">T-SQL</span></div>
-      </div>
-      <div class="card">
-        <div class="icon">📊</div>
-        <h3 data-i18n="proj.p3.title">Dashboard + Relatórios</h3>
-        <p data-i18n="proj.p3.desc">Dashboard web de propostas com cards dinâmicos, Chart.js, filtros por período e RBAC admin/gestor.</p>
-        <div class="tags"><span class="tag">Chart.js</span><span class="tag">Vanilla JS</span><span class="tag">RBAC</span></div>
-      </div>
-      <div class="card">
-        <div class="icon">🪟</div>
-        <h3 data-i18n="proj.p4.title">Configurador Técnico Interativo</h3>
-        <p data-i18n="proj.p4.desc">Editor interativo de janelas e portas (SVG/Canvas) com terminologia técnica portuguesa, zoom/pan e geração automática de descrição.</p>
-        <div class="tags"><span class="tag">SVG</span><span class="tag">Canvas</span><span class="tag">JavaScript</span></div>
-      </div>
-      <div class="card">
-        <div class="icon">🔐</div>
-        <h3 data-i18n="proj.p5.title">Enterprise Authentication & Security Layer</h3>
-        <p data-i18n="proj.p5.desc">URL Rewrite com rewriteMap, chaves hex via randomBytes, headers injetados server-side. OAuth via Passport.js com LinkOAuth.</p>
-        <div class="tags"><span class="tag">IIS</span><span class="tag">Passport.js</span><span class="tag">Cloudflare</span></div>
-      </div>
-      <div class="card">
-        <div class="icon">🤖</div>
-        <h3 data-i18n="proj.p6.title">Auto-updater VBScript</h3>
-        <p data-i18n="proj.p6.desc">Sistema de distribuição automática de atualizações do Orçamentador.xlsm para utilizadores finais não técnicos.</p>
-        <div class="tags"><span class="tag">VBScript</span><span class="tag">VBA</span><span class="tag">Windows</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="github">
-    <div class="eyebrow">// 05</div>
-    <h2 data-i18n="gh.title">Projectos Pessoais</h2>
-    <p data-i18n="gh.desc">Projetos de desenvolvimento independente, com arquitetura própria e infraestrutura em produção. Alguns sistemas de clientes têm código privado.</p>
-    <p><a href="https://github.com/mozargsj?tab=repositories" target="_blank" rel="noopener" data-i18n="gh.allRepos">Ver todos os repositórios no GitHub →</a></p>
-    <div class="projects-grid"><div class="card"><h3 data-i18n="gh.undersoft.title">Undersoft — Soluções SaaS B2B</h3><p data-i18n="gh.undersoft.desc">Aplicações React/TypeScript e serviços Cloudflare Workers, D1 e R2 para gestão e automação.</p><div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Workers</span><span class="tag">D1 / R2</span></div><div class="cta-row"><a href="https://undersoft.pt" class="btn" target="_blank" rel="noopener" data-i18n="under.cta">Visitar undersoft.pt →</a></div></div>
-      <div class="card">
-        <div class="icon">🎙️</div>
-        <h3 data-i18n="gh.concord.title">Concord — Voz e Ecrã P2P</h3>
-        <p data-i18n="gh.concord.desc">Aplicação desktop (Electron) de voz, vídeo e partilha de ecrã em malha P2P via WebRTC nativo, sem servidor de média — só a sinalização passa por infraestrutura própria (Cloudflare Workers, Durable Objects, D1, R2). Codificação de vídeo por hardware, supressão de ruído por IA (RNNoise), migração automática de anfitrião e cargos/permissões por servidor. Em fase alpha.</p>
-        <div class="tags"><span class="tag">Electron</span><span class="tag">TypeScript</span><span class="tag">WebRTC</span><span class="tag">Cloudflare Workers</span></div>
-        <div class="cta-row" style="margin-top:14px;">
-          <a class="btn" href="https://github.com/mozargsj/concordProject" target="_blank" rel="noopener">GitHub →</a>
-          <a class="btn" href="https://concord.undersoft.tec.br" target="_blank" rel="noopener" data-i18n="gh.liveLabel">Site →</a>
-        </div>
+        <div class="icon">🎨</div>
+        <h3 data-i18n="id.title">Uma base, identidades diferentes</h3>
+        <p data-i18n="id.desc">Sites de clientes com design próprio sobre a mesma plataforma. Cada um parece feito de raiz — porque a experiência foi pensada para aquele negócio.</p>
+        <div class="tags"><span class="tag">Design próprio</span><span class="tag">Multiempresa</span></div>
+        <div class="cta-row"><a class="btn" href="https://oficio.undersoft.pt" target="_blank" rel="noopener">Ofício →</a><a class="btn" href="https://kbstudio.undersoft.pt" target="_blank" rel="noopener">KB Studio →</a><a class="btn" href="https://renew.undersoft.app" target="_blank" rel="noopener">Renew Cleaning →</a><a class="btn" href="https://rbshandyman.undersoft.app" target="_blank" rel="noopener">RBS Handyman →</a><a class="btn" href="https://srsilvabarbearia.undersoft.tec.br" target="_blank" rel="noopener">Sr. Silva Barbearia →</a></div>
       </div>
       <div class="card">
         <div class="icon">🍧</div>
-        <h3 data-i18n="gh.stara.title">Stara Dashboard — BI para Pequeno Negócio</h3>
-        <p data-i18n="gh.stara.desc">Dashboard de gestão feito para uma açaiteria real: a utilizadora tira uma foto do pedido e o sistema interpreta, valida e regista os dados, transformando uma operação em papel em indicadores de negócio automáticos. Frontend estático publicado via GitHub Pages, backend em Cloudflare Workers + D1, autenticação Google restrita por permissões.</p>
-        <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">D1</span><span class="tag">Hono</span><span class="tag">JavaScript</span></div>
-        <div class="cta-row" style="margin-top:14px;">
-          <a class="btn" href="https://github.com/mozargsj/stara-dashboard" target="_blank" rel="noopener">GitHub →</a>
-          <a class="btn" href="https://stara.undersoft.pt" target="_blank" rel="noopener" data-i18n="gh.liveLabel">Site →</a>
-        </div>
+        <h3 data-i18n="gh.stara.title">Stara — Do pedido em papel à gestão digital</h3>
+        <p data-i18n="gh.stara.desc">Dashboard de gestão e loja online para uma açaiteria real. A IA lê a fotografia do pedido, o sistema valida e a pessoa confirma. A operação em papel passa a gerar indicadores de negócio.</p>
+        <div class="tags"><span class="tag">IA</span><span class="tag">Cloudflare Workers</span><span class="tag">D1</span></div>
+        <div class="cta-row"><a class="btn" href="https://stara.undersoft.pt" target="_blank" rel="noopener" data-i18n="stara.cta">Ver loja online →</a></div>
       </div>
       <div class="card">
-        <div class="icon">🚪</div>
-        <h3 data-i18n="gh.rbm.title">RBM — Portas e Janelas</h3>
-        <p data-i18n="gh.rbm.desc">Site institucional e catálogo de produtos para uma empresa de comercialização e instalação de portas e janelas em Tarouca/Lamego — filtros de catálogo, ficha de produto e carrinho de orçamento com envio de email via Cloudflare Worker.</p>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Cloudflare Workers</span><span class="tag">GitHub Pages</span></div>
-        <div class="cta-row" style="margin-top:14px;">
-          <a class="btn" href="https://github.com/mozargsj/rbm-portas-e-janelas" target="_blank" rel="noopener">GitHub →</a>
-          <a class="btn" href="https://www.rbmportas.pt" target="_blank" rel="noopener" data-i18n="gh.liveLabel">Site →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="icon">🏭</div>
-        <h3 data-i18n="gh.industrial.title">Undersoft Industrial — Plaquetas de Identificação</h3>
-        <p data-i18n="gh.industrial.desc">Site de vendas de plaquetas de identificação em inox personalizadas para máquinas, equipamentos e património (número de série, QR Code), publicado via GitHub Pages em domínio próprio.</p>
-        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span></div>
-        <div class="cta-row" style="margin-top:14px;">
-          <a class="btn" href="https://github.com/mozargsj/industrial.undersoft" target="_blank" rel="noopener">GitHub →</a>
-          <a class="btn" href="https://www.undersoft.tec.br" target="_blank" rel="noopener" data-i18n="gh.liveLabel">Site →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="icon">🎲</div>
-        <h3 data-i18n="gh.ark.title">ARK RPG — Ficha Automatizada</h3>
-        <p data-i18n="gh.ark.desc">Ficha de personagem automatizada para um RPG de mesa entre amigos baseado em ARK: Survival Evolved — atributos, recursos, inventário com peso e postura de combate calculados automaticamente.</p>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">localStorage</span></div>
-        <div class="cta-row" style="margin-top:14px;">
-          <a class="btn" href="https://github.com/mozargsj/ARK-RPG" target="_blank" rel="noopener">GitHub →</a>
-          <a class="btn" href="https://mozargsj.github.io/ARK-RPG/" target="_blank" rel="noopener" data-i18n="gh.liveLabel">Site →</a>
-        </div>
+        <div class="icon">⬇️</div>
+        <h3 data-i18n="udm.title">UDM — Gestor de downloads para Windows</h3>
+        <p data-i18n="udm.desc">Aplicação desktop com núcleo em Rust e interface em React. Divide o ficheiro em partes, protege o progresso contra falhas e retoma o download quando o servidor permite. Em beta.</p>
+        <div class="tags"><span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">React</span></div>
+        <div class="cta-row"><a class="btn" href="https://udm.undersoft.pt" target="_blank" rel="noopener" data-i18n="gh.liveLabel">Ver site →</a></div>
       </div>
     </div>
   </section>
 
   <section id="infra">
-    <div class="eyebrow">// 06</div>
-    <h2 data-i18n="infra.title">Arquitectura de Produção</h2>
-    <p data-i18n="infra.desc1">Sistema desenvolvido e operado integralmente por uma única pessoa, abrangendo desenvolvimento backend e frontend, administração de servidores, bases de dados, integração de serviços externos e gestão de infraestrutura.</p>
-    <p data-i18n="infra.desc2">A plataforma suporta processos empresariais críticos em ambiente de produção. A modernização de componentes legados decorre de forma incremental, mantendo compatibilidade com sistemas existentes e disponibilidade contínua.</p>
-
-    <div class="indicators">
-      <div class="indicator"><div class="num">5</div><div class="label" data-i18n="infra.ind1">anos solo</div></div>
-      <div class="indicator"><div class="num">3</div><div class="label" data-i18n="infra.ind2">interfaces API</div></div>
-      <div class="indicator"><div class="num">25</div><div class="label" data-i18n="infra.ind3">FKs migradas</div></div>
-      <div class="indicator"><div class="num">0</div><div class="label" data-i18n="infra.ind4">downtime migração</div></div>
-    </div>
-
-    <div class="diagram">┌── Cloudflare DNS/Proxy ──────────────────┐
-│              Public Applications          │
-└──────────────┬───────────────────────────┘
-               │
-┌──────────────▼───────────────────────────┐
-│            Reverse Proxy Layer            │
-│  URL Rewrite · Header Injection · Proxy   │
-└──────┬───────────────────┬────────────────┘
-       │                   │
-┌──────▼──────┐   ┌────────▼───────────────┐
-│ Node.js API │   │   SQL Server Express    │
-│  Express    │   │ TDE · 25 FKs · Backups  │
-│ JWT + bcrypt│   └────────┬────────────────┘
-└──────┬──────┘            │
-       │ serve         ┌───┴────┬──────────┐
-       ▼                ▼        ▼          ▼
-   Web SPA          VBA/Excel  AppSheet
-</div>
-  </section>
-
-  <section id="undersoft">
     <div class="eyebrow">// 07</div>
-    <img src="assets/undersoft-logo.svg" alt="Undersoft — Soluções Empresariais" style="height:76px;margin-bottom:24px;">
-    <div class="job">
-      <div class="job-title" data-i18n="under.role">Founder — Undersoft | Projetos independentes de automação e software</div>
-      <p data-i18n="under.desc">A Undersoft automatiza processos empresariais sem obrigar as equipas a abandonar as ferramentas que já utilizam — a mesma filosofia aplicada nos projectos e na experiência profissional acima.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://undersoft.pt" target="_blank" rel="noopener" data-i18n="under.cta">Visitar undersoft.pt →</a>
-      </div>
-    </div>
+    <h2 data-i18n="infra.title">Arquitetura de Produção</h2>
+    <p data-i18n="infra.desc1">Desenvolvimento e operação do sistema completo: backend, frontend, bases de dados, integrações e infraestrutura.</p>
+    <p data-i18n="infra.desc2">Regras e permissões ficam no servidor. As mudanças são feitas por etapas. Prevalece a solução mais simples que cumpre os requisitos, com o motivo de cada decisão registado.</p>
+    <div class="indicators"><div class="indicator"><div class="num">200+</div><div class="label" data-i18n="infra.ind1">rotas de API na plataforma Undersoft</div></div><div class="indicator"><div class="num">100+</div><div class="label" data-i18n="infra.ind2">testes automatizados no backend</div></div><div class="indicator"><div class="num">1</div><div class="label" data-i18n="infra.ind3">backend para várias empresas</div></div><div class="indicator"><div class="num">0</div><div class="label" data-i18n="infra.ind4">downtime na migração de legado</div></div></div>
   </section>
 
   <section id="contacto" class="contact">
     <div class="eyebrow">// 08</div>
-    <h2 data-i18n="contact.title">Vamos falar?</h2>
-    <p data-i18n="contact.desc">Disponível para oportunidades de desenvolvimento full-stack, arquitectura de sistemas ou migração de legado.</p>
+    <h2 data-i18n="contact.title">Contacto</h2>
+    <p data-i18n="contact.desc">Disponível para projetos e oportunidades em desenvolvimento full-stack, arquitetura de software, modernização de legado e integração de IA.</p>
     <div class="contact-links">
       <div>📧 <a href="mailto:mozargsj@gmail.com">mozargsj@gmail.com</a></div>
       <div>📞 <a href="tel:+351912508157">+351 912 508 157</a></div>
@@ -458,195 +389,211 @@ footer{padding:36px 22px;text-align:center;background:#1a1410;color:#b7a9a0;font
 
 </main>
 
-<footer>Mozar Gonçalves da Silva Junior · Full-Stack Developer & Systems Architect · Portugal · 2026</footer>
+<footer>Mozar Gonçalves da Silva Junior · Full-Stack Developer & Software Architect · Portugal · 2026</footer>
 
 <script>
 const translations = {
   pt: {
-    "exp.under.dates": "2026 — Presente",
-    "exp.under.title": "Fundador · Full-Stack Developer & Systems Architect",
-    "exp.under.list": `<li>Soluções B2B para gestão, agendamentos e automação.</li><li>Aplicações React/TypeScript e serviços Cloudflare Workers, D1 e R2.</li>`,
-    "impact.title": "Impacto mensurável", "impact.i1": "minutos por orçamento", "impact.i2": "volume de orçamentos", "impact.i3": "interfaces integradas", "impact.i4": "interrupções na migração",
-    "gh.undersoft.title": "Undersoft — Soluções SaaS B2B",
-    "gh.undersoft.desc": "Aplicações React/TypeScript e serviços Cloudflare Workers, D1 e R2 para gestão, agendamentos e automação de processos.",
-    "page.title": "Mozar Gonçalves | Full-Stack Developer & Systems Architect",
-    "page.desc": "Full-Stack Developer & Systems Architect especializado em sistemas empresariais, automação, Node.js, TypeScript e Cloudflare.",
-    "nav.stack": "Stack", "nav.lang": "Idiomas", "nav.exp": "Experiência", "nav.projects": "Projectos", "nav.github": "GitHub", "nav.infra": "Infra", "nav.contact": "Contacto", "nav.undersoft": "Undersoft",
-    "hero.eyebrow": "// FULL-STACK DEVELOPER · SISTEMAS · INFRA",
-    "hero.desc": "Desenvolvo sistemas empresariais e automatizo processos operacionais, da análise do problema à arquitetura, implementação e operação. Experiência em modernização de plataformas legadas, soluções SaaS e infraestrutura cloud.",
-    "hero.cta1": "Ver experiência", "hero.cta2": "Contactar", "hero.cta3": "Descarregar CV (PDF)",
-    "stack.title": "Stack Técnica",
-    "stack.backend": "BACKEND", "stack.db": "BASE DE DADOS", "stack.frontend": "FRONTEND",
-    "stack.infra": "INFRA / SYSADMIN", "stack.security": "SEGURANÇA", "stack.legacy": "INTEGRAÇÕES / LEGADO",
+    "page.title": "Mozar Gonçalves | Full-Stack Developer & Arquiteto de Software",
+    "page.desc": "Full-Stack Developer e Arquiteto de Software em Portugal. Sistemas empresariais, plataformas SaaS, modernização de legado e desenvolvimento assistido por IA.",
+    "nav.stack": "Competências",
+    "nav.ai": "IA",
+    "nav.lang": "Idiomas",
+    "nav.exp": "Experiência",
+    "nav.impact": "Impacto",
+    "nav.projects": "Projetos",
+    "nav.arch": "Arquitetura",
+    "nav.contact": "Contacto",
+    "hero.eyebrow": "// FULL-STACK DEVELOPER · ARQUITETO DE SOFTWARE",
+    "hero.desc": "Transformação de processos de negócio em sistemas que funcionam em produção, da análise do problema à arquitetura, ao desenvolvimento e à operação. Modernização de plataformas legadas sem parar a empresa, com uso controlado de IA para entregar melhor software.",
+    "hero.cta1": "Ver experiência",
+    "hero.cta2": "Contactar",
+    "hero.cta3": "Descarregar CV (PDF)",
+    "term.who": "mozar · full-stack · arquitetura de software",
+    "term.flow": "problema → arquitetura → código → operação",
+    "stack.title": "Áreas de atuação",
+    "cap.arch.t": "ARQUITETURA DE SOFTWARE",
+    "cap.arch.d": "Desenho de sistemas a partir do processo real da empresa, com definição de responsabilidades, dados, integrações e caminho de evolução.",
+    "cap.full.t": "DESENVOLVIMENTO FULL-STACK",
+    "cap.full.d": "Construção do produto completo: API, regras de negócio, interface web e aplicações desktop.",
+    "cap.data.t": "DADOS E MODERNIZAÇÃO DE LEGADO",
+    "cap.data.d": "Migração de sistemas antigos por etapas, com a operação sempre ativa e as ferramentas da equipa integradas.",
+    "cap.ops.t": "CLOUD, SEGURANÇA E OPERAÇÃO",
+    "cap.ops.d": "Publicação e manutenção dos sistemas desenvolvidos, com controlo de acessos, proteção de dados e cópias de segurança.",
+    "ai.title": "Arquitetura e desenvolvimento com IA assistida",
+    "ai.desc": "Os agentes de IA fazem parte do processo de engenharia e aceleram a pesquisa, o código e a revisão. As decisões de arquitetura e a responsabilidade pelo resultado continuam humanas.",
+    "ai.c1.t": "ARQUITETURA ANTES DO CÓDIGO",
+    "ai.c1.d": "O objetivo, os limites e os critérios de conclusão são definidos antes do código. As regras e decisões ficam documentadas no projeto e orientam os agentes.",
+    "ai.c2.t": "ORQUESTRAÇÃO DE AGENTES",
+    "ai.c2.d": "O trabalho é distribuído por modelos com papéis distintos: pesquisa, planeamento, implementação e revisão. O modelo é escolhido pela complexidade e pelo custo da tarefa.",
+    "ai.c3.t": "QUALIDADE E CONTROLO HUMANO",
+    "ai.c3.d": "Testes automáticos, verificação de tipos e auditorias de segurança são combinados. A aprovação visual e a publicação dependem sempre de decisão humana.",
+    "ai.c4.t": "IA DENTRO DO PRODUTO",
+    "ai.c4.d": "Integração de modelos em fluxos reais, com respostas estruturadas e validadas. Exemplo: a fotografia de um pedido em papel torna-se um registo, que a pessoa confirma antes de gravar.",
+    "ai.c5.t": "FERRAMENTAS E MODELOS",
+    "ai.c5.d": "Uso regular de agentes de programação na nuvem e de modelos abertos executados localmente, com Ollama.",
+    "ai.c6.t": "INTEGRAÇÃO MCP",
+    "ai.c6.d": "Ligação de servidores MCP (Model Context Protocol) ao VS Code e a outros softwares de desenvolvimento, para que os agentes trabalhem diretamente com as ferramentas do projeto.",
     "lang.title": "Idiomas",
     "lang.pt.level": "Nativo",
     "lang.en.level": "Intermédio",
     "lang.es.level": "Básico",
     "exp.title": "Percurso Profissional",
-    "exp.job1.dates": "2021 — 2026", "exp.job1.tenure": "5 anos",
-    "exp.job1.title": "Full-Stack Developer & System Architect",
+    "exp.under.dates": "2026 — Presente",
+    "exp.under.title": "Fundador · Full-Stack Developer & Arquiteto de Software",
+    "exp.under.list": "<li>Cada cliente recebe uma <strong>identidade própria</strong> — marca, design e experiência pensados para o seu negócio, e não um template genérico.</li><li>Por baixo está um <strong>backend complexo e robusto</strong>, multiempresa: dados separados por empresa e módulos ativados conforme a necessidade de cada uma.</li><li>Base pronta para <strong>catálogo, encomendas, agendamento</strong> com sincronização com o Google Agenda, autenticação e gestão de imagens.</li><li>Qualidade verificada: <strong>mais de 100 testes automatizados</strong> e auditorias de segurança próprias.</li><li>Uma melhoria na base beneficia todos os clientes, e um novo negócio arranca sem começar do zero.</li>",
+    "under.cta": "Visitar undersoft.pt →",
+    "exp.job1.dates": "2021 — 2026",
+    "exp.job1.tenure": "5 anos",
+    "exp.job1.title": "Full-Stack Developer & Arquiteto de Software",
     "exp.job1.org": "Empresa do setor da construção civil e carpintaria · Portugal",
-    "exp.job1.list": `
-      <li>Arquitectura e desenvolvimento de uma <strong>plataforma empresarial de gestão operacional e orçamentação</strong>: migração incremental VBA/Access → API REST Node.js/Express + SQL Server sem downtime em produção. Redução do tempo de orçamento de <strong>40 para 5 minutos</strong> e crescimento superior a <strong>500% no volume de orçamentos</strong>.</li>
-      <li>API com 3 interfaces consumidoras em simultâneo: VBA/Excel legado, SPA web e AppSheet low-code.</li>
-      <li><strong>Autenticação dual</strong>: JWT + cookies httpOnly para web; bcrypt + SHA-256 API key para cliente VBA legado.</li>
-      <li>Migração de schema relacional completa via SSMA (Access → SQL Server Express, 25 FKs).</li>
-      <li>Frontend vanilla sem framework: dashboard de propostas, relatórios com <strong>Chart.js</strong>, modais, loading states, sidebar partilhada.</li>
-      <li><strong>Configurador técnico interativo</strong> de janelas/vãos (SVG/Canvas) com terminologia técnica portuguesa, zoom/pan e auto-descrição.</li>
-      <li>Ofuscação de URLs e injecção de API keys via <strong>IIS URL Rewrite</strong> — chaves nunca expostas ao browser.</li>
-      <li>Administração Windows Server (Domain Controller, AD), IIS reverse proxy, <strong>Cloudflare</strong> DNS/proxy em produção.</li>
-      <li>OAuth Google via <strong>Passport.js</strong> com tabela LoginOAuth e linkagem a contas legadas.</li>
-      <li>Dashboard de relatórios com RBAC (admin/gestor), volume de propostas e breakdown por utilizador.</li>
-      <li>Integração com APIs externas para recolha e análise de métricas operacionais e marketing.</li>
-      <li>Refactor extensivo de ~50 formulários VBA e 9 módulos, preservando a assinatura original.</li>
-      <li>Auto-updater VBScript para distribuição automática a utilizadores não técnicos.</li>
-      <li>Backups automatizados via Task Scheduler; planeamento de migração para Hyper-V (3 VMs + 1 físico).</li>
-    `,
+    "exp.job1.list": "<li>Desenho, desenvolvimento e manutenção da <strong>plataforma de orçamentação e gestão</strong> da empresa, do backend à infraestrutura de produção.</li><li>Automatização da elaboração de orçamentos: o tempo passou de <strong>cerca de 40 para 5 minutos</strong>. O sistema suportou um crescimento <strong>superior a 500%</strong> no volume processado.</li><li><strong>Evolução por etapas</strong> de Excel, VBA e Access para uma arquitetura web com SQL Server, <strong>sem interromper a operação</strong>.</li><li>Centralização das regras numa <strong>API única</strong> para três interfaces em simultâneo: web, Excel/VBA e AppSheet.</li><li>Criação de um <strong>configurador visual de portas e janelas</strong> e de painéis de gestão com acesso por perfil.</li><li>Responsabilidade por autenticação, servidores, cópias de segurança e distribuição automática de atualizações.</li>",
     "exp.job2.dates": "2016 — 2019",
     "exp.job2.title": "Supervisor de Equipa",
-    "exp.job2.org": "Americanas S.A. · Unidade de Timóteo-MG, Brasil",
-    "exp.job2.list": `
-      <li>Supervisão de equipa de <strong>8 colaboradores</strong> na unidade de Timóteo-MG.</li>
-      <li>Desenvolvimento de ferramenta administrativa de <strong>alertas para produtos próximos do vencimento</strong>, permitindo entrada antecipada em promoção — <strong>redução de 40% nas perdas por produtos vencidos</strong>.</li>
-    `,
+    "exp.job2.org": "Americanas S.A. · Timóteo-MG, Brasil",
+    "exp.job2.list": "<li>Coordenação de uma equipa de <strong>8 colaboradores</strong>.</li><li>Criação de uma ferramenta de alerta de validade que contribuiu para reduzir em <strong>cerca de 40%</strong> as perdas associadas.</li>",
     "exp.job3.dates": "2015 — 2016",
-    "exp.job3.title": "Técnico Administrativo",
-    "exp.job3.org": "Vale S/A · Timóteo-MG, Brasil",
-    "exp.job3.list": `
-      <li>Gestão documental e administrativa, controlo de ficheiros RH, contacto com clientes e fornecedores.</li>
-      <li>Desenvolvimento de <strong>ferramenta proprietária de controlo automático de manutenção de equipamentos</strong>, com agendamento de paradas preventivas e log de motivos de quebra — <strong>redução de 25% nas paragens não planeadas por quebra</strong>, aumento de produtividade do setor e melhor rastreio das máquinas com maior frequência de falha.</li>
-    `,
-    "proj.title": "Entregáveis em Produção",
-    "proj.p1.title": "Enterprise REST Platform",
-    "proj.p1.desc": "Node.js/Express em produção com middleware de autenticação dual, gestão de chaves e service layer. Serve 3 interfaces em simultâneo (Web, VBA, AppSheet).",
-    "proj.p2.title": "Migração Access → SQL Server",
-    "proj.p2.desc": "SSMA, 25 foreign keys, conversões de sintaxe documentadas, BD dev isolada, sem downtime operacional.",
-    "proj.p3.title": "Dashboard + Relatórios",
-    "proj.p3.desc": "Dashboard web de propostas com cards dinâmicos, Chart.js, filtros por período e RBAC admin/gestor.",
-    "proj.p4.title": "Configurador Técnico Interativo",
-    "proj.p4.desc": "Editor interativo de janelas e portas (SVG/Canvas) com terminologia técnica portuguesa, zoom/pan e geração automática de descrição.",
-    "proj.p5.title": "Enterprise Authentication & Security Layer",
-    "proj.p5.desc": "URL Rewrite com rewriteMap, chaves hex via randomBytes, headers injetados server-side. OAuth via Passport.js com LinkOAuth.",
-    "proj.p6.title": "Auto-updater VBScript",
-    "proj.p6.desc": "Sistema de distribuição automática de atualizações do Orçamentador.xlsm para utilizadores finais não técnicos.",
-    "gh.title": "Projectos Pessoais",
-    "gh.desc": "Projetos de desenvolvimento independente, com arquitetura própria e infraestrutura em produção. Alguns sistemas de clientes têm código privado.",
-    "gh.liveLabel": "Site →",
-    "gh.allRepos": "Ver todos os repositórios no GitHub →",
-    "gh.concord.title": "Concord — Voz e Ecrã P2P",
-    "gh.concord.desc": "Aplicação desktop (Electron) de voz, vídeo e partilha de ecrã em malha P2P via WebRTC nativo, sem servidor de média — só a sinalização passa por infraestrutura própria (Cloudflare Workers, Durable Objects, D1, R2). Codificação de vídeo por hardware, supressão de ruído por IA (RNNoise), migração automática de anfitrião e cargos/permissões por servidor. Em fase alpha.",
-    "gh.stara.title": "Stara Dashboard — BI para Pequeno Negócio",
-    "gh.stara.desc": "Dashboard de gestão feito para uma açaiteria real: a utilizadora tira uma foto do pedido e o sistema interpreta, valida e regista os dados, transformando uma operação em papel em indicadores de negócio automáticos. Frontend estático publicado via GitHub Pages, backend em Cloudflare Workers + D1, autenticação Google restrita por permissões.",
-    "gh.rbm.title": "RBM — Portas e Janelas",
-    "gh.rbm.desc": "Site institucional e catálogo de produtos para uma empresa de comercialização e instalação de portas e janelas em Tarouca/Lamego — filtros de catálogo, ficha de produto e carrinho de orçamento com envio de email via Cloudflare Worker.",
-    "gh.industrial.title": "Undersoft Industrial — Plaquetas de Identificação",
-    "gh.industrial.desc": "Site de vendas de plaquetas de identificação em inox personalizadas para máquinas, equipamentos e património (número de série, QR Code), publicado via GitHub Pages em domínio próprio.",
-    "gh.ark.title": "ARK RPG — Ficha Automatizada",
-    "gh.ark.desc": "Ficha de personagem automatizada para um RPG de mesa entre amigos baseado em ARK: Survival Evolved — atributos, recursos, inventário com peso e postura de combate calculados automaticamente.",
-    "infra.title": "Arquitectura de Produção",
-    "infra.desc1": "Sistema desenvolvido e operado integralmente por uma única pessoa, abrangendo desenvolvimento backend e frontend, administração de servidores, bases de dados, integração de serviços externos e gestão de infraestrutura.",
-    "infra.desc2": "A plataforma suporta processos empresariais críticos em ambiente de produção. A modernização de componentes legados decorre de forma incremental, mantendo compatibilidade com sistemas existentes e disponibilidade contínua.",
-    "infra.ind1": "anos de experiência", "infra.ind2": "interfaces API", "infra.ind3": "FKs migradas", "infra.ind4": "downtime migração",
-    "contact.title": "Vamos falar?",
-    "contact.desc": "Disponível para oportunidades de desenvolvimento full-stack, arquitectura de sistemas ou migração de legado.",
-    "contact.location": "📍 Tarouca, Viseu, PT",
-    "under.role": "Founder — Undersoft | Projetos independentes de automação e software",
-    "under.desc": "A Undersoft automatiza processos empresariais sem obrigar as equipas a abandonar as ferramentas que já utilizam — a mesma filosofia aplicada nos projectos e na experiência profissional acima.",
-    "under.cta": "Visitar undersoft.pt →"
+    "exp.job3.title": "Estagiário Técnico",
+    "exp.job3.org": "Vale S.A. · Timóteo-MG, Brasil",
+    "exp.job3.list": "<li>Criação de uma ferramenta de controlo e manutenção preventiva, associada a uma redução de <strong>cerca de 25%</strong> nas paragens não planeadas dos equipamentos acompanhados.</li>",
+    "case.section": "Impacto em produção",
+    "case.title": "Modernização de um sistema de orçamentação",
+    "case.desc": "<li><strong>Ponto de partida:</strong> o proprietário fazia cada orçamento manualmente em Excel.</li><li><strong>Evolução por etapas</strong>, sem mudanças abruptas, para que o proprietário e os utilizadores não enfrentassem uma curva de aprendizagem acentuada.</li><li><strong>Automatização sobre o Excel existente:</strong> macros, validações e regras de negócio em VBA.</li><li><strong>Primeira base de dados:</strong> com o crescimento da empresa, a informação passou para Access.</li><li><strong>Ligação entre o terreno e o escritório:</strong> com o AppSheet, da Google, o comercial junto do cliente e o escritório partilham informação em tempo real, padronizada e fiável, com histórico de pedidos e fotografias do problema organizadas por cliente.</li><li><strong>Migração total para SQL Server online:</strong> uma API faz a comunicação e valida os dados e as regras de negócio.</li><li><strong>Resultado:</strong> o orçamento passou de 40 para 5 minutos, sem nenhuma paragem em produção. AppSheet, Excel e Dashboard consultam a mesma fonte, validada e fiável, com atualizações em tempo real.</li>",
+    "impact.i1": "minutos por orçamento",
+    "impact.i2": "volume de orçamentos",
+    "impact.i3": "interfaces integradas",
+    "impact.i4": "interrupções na migração",
+    "gh.title": "Projetos",
+    "gh.desc": "Produtos e soluções em produção ou em beta, com arquitetura própria. Vários têm código privado.",
+    "gh.allRepos": "Ver os repositórios públicos no GitHub →",
+    "gh.liveLabel": "Ver site →",
+    "gh.undersoft.title": "Undersoft — Plataforma SaaS B2B",
+    "gh.undersoft.desc": "Um backend multiempresa serve vários negócios, com dados separados, módulos por cliente, agendamento, encomendas e testes automatizados. O foco está em dar identidade própria a cada cliente, nunca um template genérico.",
+    "id.title": "Uma base, identidades diferentes",
+    "id.desc": "Sites de clientes com design próprio sobre a mesma plataforma. Cada um parece feito de raiz — porque a experiência foi pensada para aquele negócio.",
+    "gh.stara.title": "Stara — Do pedido em papel à gestão digital",
+    "gh.stara.desc": "Dashboard de gestão e loja online para uma açaiteria real. A IA lê a fotografia do pedido, o sistema valida e a pessoa confirma. A operação em papel passa a gerar indicadores de negócio.",
+    "stara.cta": "Ver loja online →",
+    "udm.title": "UDM — Gestor de downloads para Windows",
+    "udm.desc": "Aplicação desktop com núcleo em Rust e interface em React. Divide o ficheiro em partes, protege o progresso contra falhas e retoma o download quando o servidor permite. Em beta.",
+    "infra.title": "Arquitetura de Produção",
+    "infra.desc1": "Desenvolvimento e operação do sistema completo: backend, frontend, bases de dados, integrações e infraestrutura.",
+    "infra.desc2": "Regras e permissões ficam no servidor. As mudanças são feitas por etapas. Prevalece a solução mais simples que cumpre os requisitos, com o motivo de cada decisão registado.",
+    "infra.ind1": "rotas de API na plataforma Undersoft",
+    "infra.ind2": "testes automatizados no backend",
+    "infra.ind3": "backend para várias empresas",
+    "infra.ind4": "downtime na migração de legado",
+    "contact.title": "Contacto",
+    "contact.desc": "Disponível para projetos e oportunidades em desenvolvimento full-stack, arquitetura de software, modernização de legado e integração de IA.",
+    "contact.location": "📍 Tarouca, Viseu, PT"
   },
   en: {
-    "exp.under.dates": "2026 — Present",
-    "exp.under.title": "Founder · Full-Stack Developer & Systems Architect",
-    "exp.under.list": `<li>B2B software for management, scheduling and automation.</li><li>React/TypeScript applications and Cloudflare Workers, D1 and R2 services.</li>`,
-    "impact.title": "Measured impact", "impact.i1": "minutes per quotation", "impact.i2": "quotation volume", "impact.i3": "integrated interfaces", "impact.i4": "migration interruptions",
-    "gh.undersoft.title": "Undersoft — B2B SaaS Solutions",
-    "gh.undersoft.desc": "React/TypeScript apps and Cloudflare Workers, D1 and R2 services for business management, scheduling and process automation.",
-    "page.title": "Mozar Gonçalves | Full-Stack Developer & Systems Architect",
-    "page.desc": "Full-Stack Developer & Systems Architect specialising in enterprise software, process automation, Node.js, TypeScript and Cloudflare.",
-    "nav.stack": "Stack", "nav.lang": "Languages", "nav.exp": "Experience", "nav.projects": "Projects", "nav.github": "GitHub", "nav.infra": "Infra", "nav.contact": "Contact", "nav.undersoft": "Undersoft",
-    "hero.eyebrow": "// FULL-STACK DEVELOPER · SYSTEMS · INFRA",
-    "hero.desc": "I build business software and automate operational processes, from problem analysis through architecture, development and production operations. Experience modernising legacy systems, delivering SaaS solutions and managing cloud infrastructure.",
-    "hero.cta1": "View experience", "hero.cta2": "Get in touch", "hero.cta3": "Download CV (PDF)",
-    "stack.title": "Technical Stack",
-    "stack.backend": "BACKEND", "stack.db": "DATABASE", "stack.frontend": "FRONTEND",
-    "stack.infra": "INFRA / SYSADMIN", "stack.security": "SECURITY", "stack.legacy": "INTEGRATIONS / LEGACY",
+    "page.title": "Mozar Gonçalves | Full-Stack Developer & Software Architect",
+    "page.desc": "Full-Stack Developer and Software Architect in Portugal. Business systems, SaaS platforms, legacy modernisation and AI-assisted development.",
+    "nav.stack": "Skills",
+    "nav.ai": "AI",
+    "nav.lang": "Languages",
+    "nav.exp": "Experience",
+    "nav.impact": "Impact",
+    "nav.projects": "Projects",
+    "nav.arch": "Architecture",
+    "nav.contact": "Contact",
+    "hero.eyebrow": "// FULL-STACK DEVELOPER · SOFTWARE ARCHITECT",
+    "hero.desc": "Turning business processes into systems that work in production, from problem analysis to architecture, development and operations. Legacy platforms are modernised without stopping the business, with a controlled use of AI to deliver better software.",
+    "hero.cta1": "View experience",
+    "hero.cta2": "Get in touch",
+    "hero.cta3": "Download CV (PDF)",
+    "term.who": "mozar · full-stack · software architecture",
+    "term.flow": "problem → architecture → code → operations",
+    "stack.title": "Areas of expertise",
+    "cap.arch.t": "SOFTWARE ARCHITECTURE",
+    "cap.arch.d": "System design based on the company's real process, defining responsibilities, data, integrations and the path for growth.",
+    "cap.full.t": "FULL-STACK DEVELOPMENT",
+    "cap.full.d": "Building the whole product: API, business rules, web interface and desktop applications.",
+    "cap.data.t": "DATA & LEGACY MODERNISATION",
+    "cap.data.d": "Staged migration of old systems, keeping operations running and the team's tools connected.",
+    "cap.ops.t": "CLOUD, SECURITY & OPERATIONS",
+    "cap.ops.d": "Deployment and maintenance of the delivered systems, with access control, data protection and backups.",
+    "ai.title": "AI-assisted architecture and development",
+    "ai.desc": "AI agents are part of the engineering process and speed up research, coding and review. Architecture decisions and responsibility for the result remain human.",
+    "ai.c1.t": "ARCHITECTURE BEFORE CODE",
+    "ai.c1.d": "Goals, limits and completion criteria are defined before any code. Rules and decisions are documented in the project and guide the agents.",
+    "ai.c2.t": "AGENT ORCHESTRATION",
+    "ai.c2.d": "Work is split across models with distinct roles: research, planning, implementation and review. The model is chosen by task complexity and cost.",
+    "ai.c3.t": "QUALITY & HUMAN CONTROL",
+    "ai.c3.d": "Automated tests, type checking and security audits are combined. Visual approval and release always depend on a human decision.",
+    "ai.c4.t": "AI INSIDE THE PRODUCT",
+    "ai.c4.d": "Models integrated into real workflows, with structured and validated output. Example: a photo of a paper order becomes a record that a person confirms before saving.",
+    "ai.c5.t": "TOOLS AND MODELS",
+    "ai.c5.d": "Regular use of cloud coding agents and of open models run locally with Ollama.",
+    "ai.c6.t": "MCP INTEGRATION",
+    "ai.c6.d": "MCP (Model Context Protocol) servers connected to VS Code and other development software, so agents work directly with the project's tools.",
     "lang.title": "Languages",
     "lang.pt.level": "Native",
     "lang.en.level": "Intermediate",
     "lang.es.level": "Basic",
     "exp.title": "Professional Experience",
-    "exp.job1.dates": "2021 — 2026", "exp.job1.tenure": "5 years",
-    "exp.job1.title": "Full-Stack Developer & System Architect",
+    "exp.under.dates": "2026 — Present",
+    "exp.under.title": "Founder · Full-Stack Developer & Software Architect",
+    "exp.under.list": "<li>Each client gets its <strong>own identity</strong> — brand, design and experience built for that business, not a generic template.</li><li>Underneath sits a <strong>complex, robust multi-tenant backend</strong>: data separated per company and modules enabled according to each one's needs.</li><li>A ready base for <strong>catalogue, orders, bookings</strong> with Google Calendar sync, authentication and image handling.</li><li>Verified quality: <strong>more than 100 automated tests</strong> and in-house security audits.</li><li>An improvement to the base benefits every client, and a new business does not start from zero.</li>",
+    "under.cta": "Visit undersoft.pt →",
+    "exp.job1.dates": "2021 — 2026",
+    "exp.job1.tenure": "5 years",
+    "exp.job1.title": "Full-Stack Developer & Software Architect",
     "exp.job1.org": "Construction and joinery sector company · Portugal",
-    "exp.job1.list": `
-      <li>Architecture and development of an <strong>enterprise operations and quoting platform</strong>: incremental migration from VBA/Access to a Node.js/Express REST API + SQL Server, zero downtime in production. Reduced quotation time from <strong>40 to 5 minutes</strong> and increased quotation volume by <strong>over 500%</strong>.</li>
-      <li>API with 3 concurrent consuming interfaces: legacy VBA/Excel, web SPA and low-code AppSheet.</li>
-      <li><strong>Dual authentication</strong>: JWT + httpOnly cookies for web; bcrypt + SHA-256 API key for the legacy VBA client.</li>
-      <li>Full relational schema migration via SSMA (Access → SQL Server Express, 25 FKs).</li>
-      <li>Framework-free vanilla frontend: proposal dashboard, reporting with <strong>Chart.js</strong>, modals, loading states, shared sidebar.</li>
-      <li><strong>Interactive technical configurator</strong> for windows/openings (SVG/Canvas) with Portuguese technical terminology, zoom/pan and auto-generated descriptions.</li>
-      <li>URL obfuscation and API key injection via <strong>IIS URL Rewrite</strong> — keys never exposed to the browser.</li>
-      <li>Windows Server administration (Domain Controller, AD), IIS reverse proxy, <strong>Cloudflare</strong> DNS/proxy in production.</li>
-      <li>Google OAuth via <strong>Passport.js</strong> with a LoginOAuth table linked to legacy accounts.</li>
-      <li>Reporting dashboard with RBAC (admin/manager), proposal volume and per-user breakdown.</li>
-      <li>Integration with external APIs for operational and marketing metrics collection and analysis.</li>
-      <li>Extensive refactor of ~50 VBA forms and 9 modules, preserving the original signature.</li>
-      <li>VBScript auto-updater for automatic distribution to non-technical users.</li>
-      <li>Automated backups via Task Scheduler; migration planning to Hyper-V (3 VMs + 1 physical host).</li>
-    `,
+    "exp.job1.list": "<li>Design, development and maintenance of the company's <strong>quoting and management platform</strong>, from backend to production infrastructure.</li><li>Quotation work automated: time went from <strong>about 40 to 5 minutes</strong>. The system supported growth of <strong>over 500%</strong> in processed volume.</li><li><strong>Staged evolution</strong> from Excel, VBA and Access to a web architecture with SQL Server, <strong>without interrupting operations</strong>.</li><li>Rules centralised in a <strong>single API</strong> for three concurrent interfaces: web, Excel/VBA and AppSheet.</li><li>A <strong>visual door and window configurator</strong> and management dashboards with role-based access.</li><li>Responsibility for authentication, servers, backups and automatic distribution of updates.</li>",
     "exp.job2.dates": "2016 — 2019",
     "exp.job2.title": "Team Supervisor",
-    "exp.job2.org": "Americanas S.A. · Timóteo-MG Unit, Brazil",
-    "exp.job2.list": `
-      <li>Supervised a team of <strong>8 employees</strong> at the Timóteo-MG unit.</li>
-      <li>Developed an administrative tool for <strong>near-expiry product alerts</strong>, enabling early markdown before expiration — <strong>40% reduction in losses from expired products</strong>.</li>
-    `,
+    "exp.job2.org": "Americanas S.A. · Timóteo-MG, Brazil",
+    "exp.job2.list": "<li>Coordination of a team of <strong>8 employees</strong>.</li><li>An expiry alert tool that helped reduce related losses by <strong>about 40%</strong>.</li>",
     "exp.job3.dates": "2015 — 2016",
-    "exp.job3.title": "Administrative Technician",
-    "exp.job3.org": "Vale S/A · Timóteo-MG, Brazil",
-    "exp.job3.list": `
-      <li>Document and administrative management, HR file control, client and supplier contact.</li>
-      <li>Developed a <strong>proprietary automated equipment-maintenance control tool</strong>, with scheduled preventive downtime and a failure-cause log — <strong>25% reduction in unplanned breakdown stoppages</strong>, increased sector productivity, and better tracking of the highest-failure-frequency machines.</li>
-    `,
-    "proj.title": "Production Deliverables",
-    "proj.p1.title": "Enterprise REST Platform",
-    "proj.p1.desc": "Node.js/Express in production with dual-authentication middleware, key management and service layer. Serves 3 concurrent interfaces (Web, VBA, AppSheet).",
-    "proj.p2.title": "Access → SQL Server Migration",
-    "proj.p2.desc": "SSMA, 25 foreign keys, documented syntax conversions, isolated dev database, zero operational downtime.",
-    "proj.p3.title": "Dashboard + Reporting",
-    "proj.p3.desc": "Web dashboard for proposals with dynamic cards, Chart.js, period filters and admin/manager RBAC.",
-    "proj.p4.title": "Interactive Technical Configurator",
-    "proj.p4.desc": "Interactive window and door editor (SVG/Canvas) with Portuguese technical terminology, zoom/pan and auto-generated descriptions.",
-    "proj.p5.title": "Enterprise Authentication & Security Layer",
-    "proj.p5.desc": "URL Rewrite with rewriteMap, hex keys via randomBytes, server-side header injection. OAuth via Passport.js with LinkOAuth.",
-    "proj.p6.title": "VBScript Auto-updater",
-    "proj.p6.desc": "Automatic update distribution system for Orçamentador.xlsm to non-technical end users.",
-    "gh.title": "Personal Projects",
-    "gh.desc": "Independent projects with custom architecture and production infrastructure. Some client systems have private source code.",
-    "gh.liveLabel": "Site →",
-    "gh.allRepos": "View all repositories on GitHub →",
-    "gh.concord.title": "Concord — P2P Voice & Screen Share",
-    "gh.concord.desc": "Desktop app (Electron) for voice, video and screen sharing over a P2P mesh via native WebRTC, with no media server — only signalling runs on custom infrastructure (Cloudflare Workers, Durable Objects, D1, R2). Hardware video encoding, AI-based noise suppression (RNNoise), automatic host migration and per-server roles/permissions. Currently in alpha.",
-    "gh.stara.title": "Stara Dashboard — Small Business BI",
-    "gh.stara.desc": "Management dashboard built for a real açaí shop: the owner photographs the order and the system interprets, validates and records the data, turning a paper-based operation into automatic business indicators. Static frontend published via GitHub Pages, backend on Cloudflare Workers + D1, Google auth restricted by permissions.",
-    "gh.rbm.title": "RBM — Doors & Windows",
-    "gh.rbm.desc": "Corporate site and product catalogue for a doors and windows retailer/installer in Tarouca/Lamego, Portugal — catalogue filters, product detail pages and a quote cart that emails through a Cloudflare Worker.",
-    "gh.industrial.title": "Undersoft Industrial — Stainless ID Plates",
-    "gh.industrial.desc": "Sales site for custom stainless-steel identification plates for machinery, equipment and assets (serial numbers, QR codes), published via GitHub Pages on a custom domain.",
-    "gh.ark.title": "ARK RPG — Automated Character Sheet",
-    "gh.ark.desc": "Automated character sheet for a tabletop RPG played with friends, based on ARK: Survival Evolved — attributes, resources, weighted inventory and combat stance computed automatically.",
+    "exp.job3.title": "Technical Intern",
+    "exp.job3.org": "Vale S.A. · Timóteo-MG, Brazil",
+    "exp.job3.list": "<li>A preventive maintenance control tool, associated with a reduction of <strong>about 25%</strong> in unplanned stoppages of the monitored equipment.</li>",
+    "case.section": "Production impact",
+    "case.title": "Modernising a quoting system",
+    "case.desc": "<li><strong>Starting point:</strong> the owner prepared every quotation manually in Excel.</li><li><strong>Staged evolution</strong>, with no abrupt changes, so that the owner and users would not face a steep learning curve.</li><li><strong>Automation on top of the existing Excel:</strong> macros, validations and business rules in VBA.</li><li><strong>First database:</strong> as the company grew, the data moved to Access.</li><li><strong>Linking the field and the office:</strong> with Google AppSheet, the sales person at the client's site and the office share standardised, reliable information in real time, with request history and photos of the problem organised by client.</li><li><strong>Full migration to an online SQL Server:</strong> an API handles communication and validates data and business rules.</li><li><strong>Outcome:</strong> quotation time went from 40 to 5 minutes, with no production stoppage. AppSheet, Excel and Dashboard read the same validated, reliable source, with real-time updates.</li>",
+    "impact.i1": "minutes per quotation",
+    "impact.i2": "quotation volume",
+    "impact.i3": "integrated interfaces",
+    "impact.i4": "migration interruptions",
+    "gh.title": "Projects",
+    "gh.desc": "Products and solutions in production or in beta, with their own architecture. Several have private source code.",
+    "gh.allRepos": "View public repositories on GitHub →",
+    "gh.liveLabel": "View site →",
+    "gh.undersoft.title": "Undersoft — B2B SaaS Platform",
+    "gh.undersoft.desc": "One multi-tenant backend serves several businesses, with separated data, per-client modules, bookings, orders and automated tests. The focus is giving each client its own identity, never a generic template.",
+    "id.title": "One base, different identities",
+    "id.desc": "Client sites with their own design on the same platform. Each one feels built from scratch, because the experience was designed for that business.",
+    "gh.stara.title": "Stara — From paper orders to digital management",
+    "gh.stara.desc": "Management dashboard and online store for a real açaí shop. AI reads the photo of the order, the system validates it and a person confirms. A paper-based operation now produces business indicators.",
+    "stara.cta": "View online store →",
+    "udm.title": "UDM — Download manager for Windows",
+    "udm.desc": "Desktop app with a Rust core and a React interface. It splits files into parts, protects progress against failures and resumes downloads when the server allows it. In beta.",
     "infra.title": "Production Architecture",
-    "infra.desc1": "System developed and operated entirely by a single person, covering backend and frontend development, server administration, databases, external service integration and infrastructure management.",
-    "infra.desc2": "The platform supports critical business processes in a production environment. Modernisation of legacy components proceeds incrementally, maintaining compatibility with existing systems and continuous availability.",
-    "infra.ind1": "years of experience", "infra.ind2": "API interfaces", "infra.ind3": "FKs migrated", "infra.ind4": "migration downtime",
-    "contact.title": "Let's talk",
-    "contact.desc": "Available for full-stack development, systems architecture or legacy migration opportunities.",
-    "contact.location": "📍 Tarouca, Viseu, PT",
-    "under.role": "Founder — Undersoft | Independent automation & software projects",
-    "under.desc": "Undersoft automates business processes without forcing teams to abandon the tools they already use — the same philosophy applied across the projects and professional experience above.",
-    "under.cta": "Visit undersoft.pt →"
+    "infra.desc1": "Development and operation of the whole system: backend, frontend, databases, integrations and infrastructure.",
+    "infra.desc2": "Rules and permissions live on the server. Changes are made in stages. The simplest solution that meets the requirements prevails, and the reason for each decision is recorded.",
+    "infra.ind1": "API routes on the Undersoft platform",
+    "infra.ind2": "automated backend tests",
+    "infra.ind3": "backend for several companies",
+    "infra.ind4": "downtime in the legacy migration",
+    "contact.title": "Contact",
+    "contact.desc": "Available for projects and opportunities in full-stack development, software architecture, legacy modernisation and AI integration.",
+    "contact.location": "📍 Tarouca, Viseu, PT"
   }
 };
+
+const langBtn = document.getElementById("lang-toggle");
+const langMenu = document.getElementById("lang-menu");
+const LANG_INFO = {
+  pt: { flag: "fi-pt", code: "PT", label: "Idioma: Português" },
+  en: { flag: "fi-us", code: "EN", label: "Language: English" }
+};
+
+function setLangMenu(open){
+  langMenu.hidden = !open;
+  langBtn.setAttribute("aria-expanded", String(open));
+}
 
 function applyLang(lang){
   document.documentElement.lang = lang === "pt" ? "pt" : "en";
@@ -663,13 +610,42 @@ function applyLang(lang){
     if (translations[lang][key] !== undefined) el.innerHTML = translations[lang][key];
   });
 
-  document.getElementById("lang-toggle").textContent = lang === "pt" ? "EN" : "PT";
+  const info = LANG_INFO[lang];
+  langBtn.querySelector(".fi").className = "fi " + info.flag;
+  langBtn.querySelector(".lang-code").textContent = info.code;
+  langBtn.setAttribute("aria-label", info.label);
+  langMenu.querySelectorAll(".lang-option").forEach(opt => {
+    if (opt.dataset.lang === lang) opt.setAttribute("aria-current", "true");
+    else opt.removeAttribute("aria-current");
+  });
   localStorage.setItem("site-lang", lang);
 }
 
-document.getElementById("lang-toggle").addEventListener("click", () => {
-  const current = localStorage.getItem("site-lang") || "pt";
-  applyLang(current === "pt" ? "en" : "pt");
+langBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  setLangMenu(langMenu.hidden);
+});
+
+langMenu.addEventListener("click", e => {
+  const opt = e.target.closest(".lang-option");
+  if (!opt) return;
+  applyLang(opt.dataset.lang);
+  setLangMenu(false);
+});
+
+document.addEventListener("click", e => {
+  if (!langMenu.hidden && !e.target.closest(".lang-switch")) setLangMenu(false);
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !langMenu.hidden) {
+    setLangMenu(false);
+    langBtn.focus();
+  }
+});
+
+document.querySelector(".lang-switch").addEventListener("focusout", e => {
+  if (!e.currentTarget.contains(e.relatedTarget)) setLangMenu(false);
 });
 
 applyLang(localStorage.getItem("site-lang") || "pt");
